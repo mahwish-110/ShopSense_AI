@@ -1,4 +1,3 @@
-import csv
 import pandas as pd
 import chromadb
 from sentence_transformers import SentenceTransformer
@@ -6,68 +5,7 @@ model=SentenceTransformer("all-MiniLM-L6-v2")
 file_path="data/flipkart_com-ecommerce_sample.csv"
 print(pd.__version__)
 
-#total_products=0
-#missing_names=0
-#missing_prices=0
-#valid_products=0
-#missing_description=0
-#invalid_prices=0
-# seen_ids=set()
-# duplicate_ids=0
 
-
-# with open(file_path, "r", encoding="utf-8") as file:
-
-#     reader=csv.DictReader(file)
-
-#     for row in reader:
-#         total_products+=1
-
-        #if not row["product_name"].strip():
-           # missing_names+=1
-        # if not row["discounted_price"].strip():
-        #     missing_prices+=1
-        #     continue
-        # price=float(row["discounted_price"])
-        # if price<=0:
-        #     invalid_price+=1
-        #     continue
-            
-        # valid_products+=1    
-        #if not row["description"].strip():
-           # missing_description+=1
-
-
-   # print("Missing Product Names:", missing_names)
-    #print("Misiing prices:",missing_prices)
-    #print("Missing description:",missing_description).
-    #print("Valid Products:", valid_products)
-    #print("Invalid prices:",invalid_prices)
-#         product_id=row["uniq_id"]
-#         if product_id in seen_ids:
-#             duplicate_ids+=1
-#         else:
-#             seen_ids.add(product_id)
-# print("total product:",total_products) 
-# print("unique product ids:",len(seen_ids))
-# print("duplicate id:",duplicate_ids)
-
-
-# data={
-#     "product_id":[101,102,103],
-#     "product_name":["HP Laptop", "Dell Laptop", "Lenovo Laptop"],
-#     "price":[55000,60000,45000]
-# }
-# df=pd.DataFrame(data)
-# print(df)
-#df=pd.read_csv("data/flipkart_com-ecommerce_sample.csv")
-# print(df.head())
-# print(df.shape)
-# print(df.info())
-# print(df.isnull().sum())
-# missing_percentage = (df.isnull().sum() / len(df)) * 100
-
-# print(missing_percentage)
 df=pd.read_csv("data/flipkart_com-ecommerce_sample.csv")
 missing_price=df[df["retail_price"].isnull()]
 print(missing_price[["product_name", "retail_price", "discounted_price"]])
@@ -277,7 +215,3 @@ for i in range(len(results["metadatas"][0])):
      })
 print("matching products:",matched_products)        
 
-print(df_saved["brand"].value_counts().head(20))
-print("Dell products:", (df_saved["brand"].str.lower() == "dell").sum())
-
-print("HP products:", (df_saved["brand"].str.lower() == "hp").sum())    
